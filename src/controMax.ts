@@ -308,6 +308,7 @@ export class ControMax<
         }
 
         const mouseEvent = (e: MouseEvent) => {
+            if (options?.captureEvents && !options.captureEvents(e)) return
             const { button } = e
             const mousedownEvent = e.type === 'mousedown'
             this.pressedKeyOrButtonChanged({ code: 'Mouse' + button as AllKeyCodes }, mousedownEvent, { preventDefault: () => e.preventDefault() })

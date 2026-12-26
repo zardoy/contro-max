@@ -152,7 +152,7 @@ export interface CreateControlsSchemaOptions {
      * @param e undefined if is gamepad
      * @returns continue
      */
-    captureEvents?: (e?: KeyboardEvent) => boolean
+    captureEvents?: (e?: KeyboardEvent | MouseEvent) => boolean
     /**
      * If true, then events that fired programmatically will be ignored
      * @default false
