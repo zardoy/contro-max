@@ -80,9 +80,8 @@ export class GamepadsStore extends TypedEventEmitter<{
 
             this.connectedGamepads.push(gamepad)
         } else {
-            const gamepadIndex = this.connectedGamepads.indexOf(gamepad)
-            // Is this even possible?
-            // if (gamepadIndex === -1) this.connectedGamepads = GamepadsStore.getConnectedGamepads()
+            const gamepadIndex = this.connectedGamepads.findIndex(({ index }) => index === gamepad.index)
+            if (gamepadIndex === -1) return
             this.connectedGamepads.splice(gamepadIndex, 1)
         }
 

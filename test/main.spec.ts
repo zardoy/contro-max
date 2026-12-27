@@ -24,17 +24,17 @@ describe('GamepadStore', () => {
         return [gamepad]
     }
 
-    const connectGamepad = () => {
+    const connectGamepad = (pad = gamepad) => {
         const event = new Event('gamepadconnected')
         // https://github.com/alvaromontoro/gamepad-simulator/blob/master/src/index.js
         //@ts-ignore
-        event.gamepad = gamepad
+        event.gamepad = pad
         window.dispatchEvent(event)
     }
-    const disconnectGamepad = () => {
+    const disconnectGamepad = (pad = gamepad) => {
         const event = new Event('gamepaddisconnected')
         //@ts-ignore
-        event.gamepad = gamepad
+        event.gamepad = pad
         window.dispatchEvent(event)
     }
 
@@ -55,6 +55,20 @@ describe('GamepadStore', () => {
             disconnectGamepad()
             expect(gamepadStore.connectedGamepads).to.deep.equal([])
         })
+    })
+
+    it('only emits lastDisconnected for a tracked gamepad index', () => {
+        const ignored: Gamepad = { ...gamepad, index: 1, mapping: '' }
+        let disconnects = 0
+        gamepadStore.once('lastDisconnected', () => disconnects++)
+
+        connectGamepad()
+        connectGamepad(ignored)
+        disconnectGamepad(ignored)
+        expect(disconnects).to.equal(0)
+
+        disconnectGamepad({ ...gamepad, connected: false })
+        expect(disconnects).to.equal(1)
     })
 
     describe('quering', () => {
